@@ -4,7 +4,7 @@
         "rolldown": "catalog:dev",
         "rolldown-plugin-copy": "workspace:*",
         "rollup": "^4.68.9",
-        "vite": "^8.3.8",
+        "vite": "^8.4.0",
         "vitest": "catalog:dep"
     },
     "devDependencies": {
