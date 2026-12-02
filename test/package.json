@@ -3,7 +3,7 @@
     "dependencies": {
         "rolldown": "catalog:dev",
         "rolldown-plugin-copy": "workspace:*",
-        "rollup": "^4.69.0",
+        "rollup": "^4.69.1",
         "vite": "^8.4.0",
         "vitest": "catalog:dep"
     },
