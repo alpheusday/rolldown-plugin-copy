@@ -20,14 +20,15 @@ const canCopyInParallel = (targets: GeneratedTarget[]): boolean => {
         if (target === void 0) continue;
 
         /**
-         * Raw directory copies write a whole subtree, so exact destination checks
-         * cannot detect nested conflicts with other targets in parallel.
+         * Raw directory copies write a whole subtree, so exact destination
+         * checks cannot detect nested conflicts with other targets in
+         * parallel.
          */
         if (target.kind === "directory") return false;
 
         /**
-         * Multiple targets writing the same path leads to conflicts, so
-         * keep the original target order by falling back to sequential copies.
+         * Multiple targets writing the same path leads to conflicts, so keep
+         * the original target order by falling back to sequential copies.
          */
         if (destinations.has(target.dest)) return false;
 
@@ -65,7 +66,7 @@ const copyFile = async ({
 
         Fs.copyFileSync(src, dest);
 
-        return void 0;
+        return;
     }
 
     await ensureDirAsync(dest);
@@ -89,7 +90,7 @@ const copyDirectory = async ({
             recursive: true,
         });
 
-        return void 0;
+        return;
     }
 
     await Fsp.cp(src, dest, {
@@ -191,7 +192,7 @@ const tryCopyTargets = async ({
             console.log("");
         }
 
-        return void 0;
+        return;
     }
 
     const logs: string[] = [];
@@ -301,7 +302,7 @@ const copyTargets = async (options: CopyTargetsOptions): Promise<void> => {
         }
     }
 
-    if (error !== void 0) throw error;
+    if (error !== void 0) throw error as Error;
 };
 
 export type { CopyTargetsOptions };

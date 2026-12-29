@@ -38,10 +38,10 @@ describe("glob targets", (): void => {
         try {
             await runRolldownBuild(project, options);
 
-            await expect(Fsp.readFile(copiedLogo, "utf8")).resolves.toBe(
+            await expect(Fsp.readFile(copiedLogo, "utf-8")).resolves.toBe(
                 "<svg />\n",
             );
-            await expect(Fsp.readFile(copiedReadme, "utf8")).resolves.toBe(
+            await expect(Fsp.readFile(copiedReadme, "utf-8")).resolves.toBe(
                 "nested asset\n",
             );
         } finally {
@@ -58,10 +58,7 @@ describe("glob targets", (): void => {
             flatten: true,
             targets: [
                 {
-                    src: [
-                        "assets/static/**/*",
-                        "!assets/static/nested/**",
-                    ],
+                    src: ["assets/static/**/*", "!assets/static/nested/**"],
                     dest: project.assetsDir,
                 },
             ],
@@ -70,11 +67,11 @@ describe("glob targets", (): void => {
         try {
             await runRolldownBuild(project, options);
 
-            await expect(Fsp.readFile(copiedLogo, "utf8")).resolves.toBe(
+            await expect(Fsp.readFile(copiedLogo, "utf-8")).resolves.toBe(
                 "<svg />\n",
             );
 
-            await expect(Fsp.access(copiedReadme)).rejects.toThrow();
+            await expect(Fsp.access(copiedReadme)).rejects.toThrow(Error);
         } finally {
             await removeTestProject(project);
         }

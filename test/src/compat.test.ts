@@ -1,6 +1,6 @@
 import type { TestProject } from "./@types/project";
 
-import { describe, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 import { assertCodeSplitOutput, assertCopiedAssets } from "./assertions/build";
 import { runRolldownBuild } from "./bundlers/rolldown";
@@ -29,22 +29,22 @@ const buildCases: BuildCase[] = [
 ];
 
 describe("bundler compatibility", (): void => {
-    test.each(
-        buildCases,
-    )("$name copies files during a code-split build", async ({
-        name,
-        run,
-    }: BuildCase): Promise<void> => {
-        const project: TestProject = await createTestProject(
-            name.toLowerCase(),
-        );
+    test.for(buildCases)(
+        "$name copies files during a code-split build",
+        async ({ name, run }: BuildCase): Promise<void> => {
+            expect.hasAssertions();
 
-        try {
-            await run(project);
-            await assertCodeSplitOutput(project);
-            await assertCopiedAssets(project);
-        } finally {
-            await removeTestProject(project);
-        }
-    });
+            const project: TestProject = await createTestProject(
+                name.toLowerCase(),
+            );
+
+            try {
+                await run(project);
+                await assertCodeSplitOutput(project);
+                await assertCopiedAssets(project);
+            } finally {
+                await removeTestProject(project);
+            }
+        },
+    );
 });

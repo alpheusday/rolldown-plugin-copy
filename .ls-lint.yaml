@@ -12,6 +12,7 @@ ignore:
     - .DS_Store
     - "**/.DS_Store"
     - .agents
+    - .orchestrator
     - node_modules
     - "**/node_modules"
     - dist

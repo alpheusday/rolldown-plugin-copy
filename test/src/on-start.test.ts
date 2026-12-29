@@ -31,8 +31,8 @@ describe("onStart listener", (): void => {
             await runRolldownBuild(project, options);
 
             expect(events.length).toBe(1);
-            expect(events[0].cwd).toBe(project.root);
-            expect(events[0].targets.length).toBe(2);
+            expect(events[0]?.cwd).toBe(project.root);
+            expect(events[0]?.targets.length).toBe(2);
         } finally {
             await removeTestProject(project);
         }
@@ -64,11 +64,7 @@ describe("onStart listener", (): void => {
         try {
             await runRolldownBuild(project, options);
 
-            expect(order).toEqual([
-                "start",
-                "copy",
-                "end",
-            ]);
+            expect(order).toEqual(["start", "copy", "end"]);
         } finally {
             await removeTestProject(project);
         }
@@ -89,8 +85,8 @@ describe("onStart listener", (): void => {
             await runRolldownBuild(project, options);
 
             expect(events.length).toBe(1);
-            expect(events[0].cwd).toBe(project.root);
-            expect(events[0].targets.length).toBe(0);
+            expect(events[0]?.cwd).toBe(project.root);
+            expect(events[0]?.targets.length).toBe(0);
         } finally {
             await removeTestProject(project);
         }

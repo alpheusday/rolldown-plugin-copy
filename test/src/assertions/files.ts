@@ -12,11 +12,7 @@ const listFiles = async (dir: string): Promise<string[]> => {
         entries.map(async (entry: Fs.Dirent): Promise<string[]> => {
             const path: string = Path.join(dir, entry.name);
 
-            return entry.isDirectory()
-                ? listFiles(path)
-                : [
-                      path,
-                  ];
+            return entry.isDirectory() ? await listFiles(path) : [path];
         }),
     );
 

@@ -1,10 +1,10 @@
-import type { bench } from "vitest";
+import type { BenchRunOptions } from "vitest";
 
 const ASSET_COUNT: number = 128;
 
-const BENCH_OPTIONS: NonNullable<Parameters<typeof bench>[2]> = {
+const BENCH_OPTIONS: BenchRunOptions = {
     iterations: 10,
-    time: 1_000,
+    time: 1000,
     warmupIterations: 2,
     warmupTime: 250,
 };

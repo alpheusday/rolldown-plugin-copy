@@ -58,16 +58,14 @@ const generateTargets = async ({
 }: GenerateTargetsOptions): Promise<GeneratedTarget[]> => {
     const stats: Fs.Stats = await Fsp.stat(src);
 
-    if (target.transform && stats.isDirectory()) return [];
+    const hasTransform: boolean = Boolean(target.transform);
+
+    if (hasTransform && stats.isDirectory()) return [];
 
     const parsed = Path.parse(src);
 
     const destinations =
-        typeof target.dest === "string"
-            ? [
-                  target.dest,
-              ]
-            : target.dest;
+        typeof target.dest === "string" ? [target.dest] : target.dest;
 
     const result: GeneratedTarget[] = [];
 
@@ -83,13 +81,15 @@ const generateTargets = async ({
             flatten,
         });
 
-        const destPath: string = target.rename
-            ? renameTarget({
-                  path: src,
-                  fileName: parsed.base,
-                  rename: target.rename,
-              })
-            : parsed.base;
+        const hasRename: boolean = Boolean(target.rename);
+        const destPath: string =
+            hasRename && target.rename !== void 0
+                ? renameTarget({
+                      path: src,
+                      fileName: parsed.base,
+                      rename: target.rename,
+                  })
+                : parsed.base;
 
         result.push({
             kind: stats.isFile() ? "file" : "directory",
@@ -97,7 +97,7 @@ const generateTargets = async ({
             dest: Path.join(destDir, destPath),
             renamed: Boolean(target.rename),
             transformed: Boolean(target.transform),
-            ...(target.transform && {
+            ...(hasTransform && {
                 content:
                     typeof target.transform === "function"
                         ? await target.transform({

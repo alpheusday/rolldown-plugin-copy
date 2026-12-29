@@ -10,6 +10,7 @@ import { OPTIONS_DEFAULT } from "#/const/options";
 import { copyTargets } from "#/functions/copy";
 import { generateTargets } from "#/functions/generate";
 import { resolveSourcePaths } from "#/functions/resolve";
+
 import { name, version } from "../../package.json";
 
 /**
@@ -44,7 +45,7 @@ const copy = (options?: Options): Plugin => {
         name,
         version,
         [opts.hook]: async (): Promise<void> => {
-            if (opts.copyOnce === true && copied === true) return void 0;
+            if (opts.copyOnce === true && copied === true) return;
 
             const targets: GeneratedTarget[] = [];
 
@@ -57,9 +58,7 @@ const copy = (options?: Options): Plugin => {
                     cwd: opts.cwd,
                     sources:
                         typeof target.src === "string"
-                            ? [
-                                  target.src,
-                              ]
+                            ? [target.src]
                             : target.src,
                 });
 

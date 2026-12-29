@@ -19,7 +19,7 @@ describe("onCopy listener", (): void => {
                     rename: "index.copied.html",
                     transform: ({ content }): string =>
                         content
-                            .toString("utf8")
+                            .toString("utf-8")
                             .replace("__SCRIPT__", "main.js"),
                 },
                 {
@@ -27,10 +27,7 @@ describe("onCopy listener", (): void => {
                         "assets/static/logo.svg",
                         "assets/static/nested/readme.txt",
                     ],
-                    dest: [
-                        project.assetsDir,
-                        project.mirrorDir,
-                    ],
+                    dest: [project.assetsDir, project.mirrorDir],
                 },
             ],
             onCopy: (event: CopyEvent): void => {
@@ -88,10 +85,10 @@ describe("onCopy listener", (): void => {
             await runRolldownBuild(project, options);
 
             expect(events.length).toBe(1);
-            expect(events[0].target.src).toContain("logo.svg");
-            expect(events[0].target.dest).toContain("logo.svg");
-            expect(events[0].target.renamed).toBe(false);
-            expect(events[0].target.transformed).toBe(false);
+            expect(events[0]?.target.src).toContain("logo.svg");
+            expect(events[0]?.target.dest).toContain("logo.svg");
+            expect(events[0]?.target.renamed).toBe(false);
+            expect(events[0]?.target.transformed).toBe(false);
         } finally {
             await removeTestProject(project);
         }
@@ -118,7 +115,7 @@ describe("onCopy listener", (): void => {
             await runRolldownBuild(project, options);
 
             expect(events.length).toBe(1);
-            expect(events[0].target.src).toContain("logo.svg");
+            expect(events[0]?.target.src).toContain("logo.svg");
         } finally {
             await removeTestProject(project);
         }

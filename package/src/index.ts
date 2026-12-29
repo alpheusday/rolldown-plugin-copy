@@ -1,7 +1,3 @@
-import { copy } from "#/plugins/copy";
-
-export default copy;
-
 export type {
     CopyEndEvent,
     CopyEndEventListener,
@@ -22,4 +18,4 @@ export type {
     WriteFileData,
 } from "#/@types/target";
 
-export { copy } from "#/plugins/copy";
+export { copy, copy as default } from "#/plugins/copy";

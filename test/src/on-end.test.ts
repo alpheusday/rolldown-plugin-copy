@@ -34,8 +34,8 @@ describe("onEnd listener", (): void => {
             await runRolldownBuild(project, options);
 
             expect(events.length).toBe(1);
-            expect(events[0].cwd).toBe(project.root);
-            expect(events[0].error).toBeUndefined();
+            expect(events[0]?.cwd).toBe(project.root);
+            expect(events[0]?.error).toBeUndefined();
         } finally {
             await removeTestProject(project);
         }
@@ -56,8 +56,8 @@ describe("onEnd listener", (): void => {
             await runRolldownBuild(project, options);
 
             expect(events.length).toBe(1);
-            expect(events[0].cwd).toBe(project.root);
-            expect(events[0].error).toBeUndefined();
+            expect(events[0]?.cwd).toBe(project.root);
+            expect(events[0]?.error).toBeUndefined();
         } finally {
             await removeTestProject(project);
         }
@@ -90,11 +90,13 @@ describe("onEnd listener", (): void => {
         };
 
         try {
-            await expect(runRolldownBuild(project, options)).rejects.toThrow();
+            await expect(runRolldownBuild(project, options)).rejects.toThrow(
+                Error,
+            );
 
             expect(events.length).toBe(1);
-            expect(events[0].cwd).toBe(project.root);
-            expect(events[0].error).toBeDefined();
+            expect(events[0]?.cwd).toBe(project.root);
+            expect(events[0]?.error).toBeDefined();
         } finally {
             await removeTestProject(project);
         }
