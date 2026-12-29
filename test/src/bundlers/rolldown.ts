@@ -16,9 +16,7 @@ const runRolldownBuild = async (
 
     const bundle: RolldownBuild = await rolldown({
         input: project.input,
-        plugins: [
-            copy(copyOptions),
-        ],
+        plugins: [copy(copyOptions)],
     });
 
     try {

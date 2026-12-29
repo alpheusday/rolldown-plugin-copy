@@ -34,10 +34,10 @@ describe("flatten option", (): void => {
         try {
             await runRolldownBuild(project, options);
 
-            await expect(Fsp.readFile(copiedReadme, "utf8")).resolves.toBe(
+            await expect(Fsp.readFile(copiedReadme, "utf-8")).resolves.toBe(
                 "nested asset\n",
             );
-            await expect(Fsp.access(nestedReadme)).rejects.toThrow();
+            await expect(Fsp.access(nestedReadme)).rejects.toThrow(Error);
         } finally {
             await removeTestProject(project);
         }
@@ -78,7 +78,7 @@ describe("flatten option", (): void => {
                     dest: project.mirrorDir,
                     transform: ({ content }): string =>
                         content
-                            .toString("utf8")
+                            .toString("utf-8")
                             .replace("nested asset", "nested transformed"),
                 },
             ],
@@ -87,16 +87,16 @@ describe("flatten option", (): void => {
         try {
             await runRolldownBuild(project, options);
 
-            await expect(Fsp.readFile(copiedReadme, "utf8")).resolves.toBe(
+            await expect(Fsp.readFile(copiedReadme, "utf-8")).resolves.toBe(
                 "nested asset\n",
             );
-            await expect(Fsp.readFile(transformedReadme, "utf8")).resolves.toBe(
-                "nested transformed\n",
-            );
-            await expect(Fsp.access(flattenedReadme)).rejects.toThrow();
+            await expect(
+                Fsp.readFile(transformedReadme, "utf-8"),
+            ).resolves.toBe("nested transformed\n");
+            await expect(Fsp.access(flattenedReadme)).rejects.toThrow(Error);
             await expect(
                 Fsp.access(transformedFlattenedReadme),
-            ).rejects.toThrow();
+            ).rejects.toThrow(Error);
         } finally {
             await removeTestProject(project);
         }

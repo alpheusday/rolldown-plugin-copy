@@ -65,7 +65,7 @@ type CompleteTarget = {
      */
     src: string | string[];
     /**
-     * destination(s) to copy.
+     * Destination or destinations to copy.
      */
     dest: string | string[];
     /**

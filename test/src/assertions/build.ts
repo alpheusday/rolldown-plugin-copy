@@ -8,23 +8,23 @@ import { expect } from "vitest";
 import { listFiles } from "#/assertions/files";
 
 const assertCopiedAssets = async (project: TestProject): Promise<void> => {
-    await expect(Fsp.readFile(project.copiedHtml, "utf8")).resolves.toBe(
+    await expect(Fsp.readFile(project.copiedHtml, "utf-8")).resolves.toBe(
         [
             "<!doctype html>",
             '<script type="module" src="main.js"></script>',
             "",
         ].join("\n"),
     );
-    await expect(Fsp.readFile(project.copiedLogo, "utf8")).resolves.toBe(
+    await expect(Fsp.readFile(project.copiedLogo, "utf-8")).resolves.toBe(
         "<svg />\n",
     );
-    await expect(Fsp.readFile(project.copiedReadme, "utf8")).resolves.toBe(
+    await expect(Fsp.readFile(project.copiedReadme, "utf-8")).resolves.toBe(
         "nested asset\n",
     );
-    await expect(Fsp.readFile(project.mirroredLogo, "utf8")).resolves.toBe(
+    await expect(Fsp.readFile(project.mirroredLogo, "utf-8")).resolves.toBe(
         "<svg />\n",
     );
-    await expect(Fsp.readFile(project.mirroredReadme, "utf8")).resolves.toBe(
+    await expect(Fsp.readFile(project.mirroredReadme, "utf-8")).resolves.toBe(
         "nested asset\n",
     );
 };

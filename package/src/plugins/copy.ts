@@ -10,6 +10,7 @@ import { OPTIONS_DEFAULT } from "#/const/options";
 import { copyTargets } from "#/functions/copy";
 import { generateTargets } from "#/functions/generate";
 import { resolveSourcePaths } from "#/functions/resolve";
+
 import { name, version } from "../../package.json";
 
 /**
@@ -57,9 +58,7 @@ const copy = (options?: Options): Plugin => {
                     cwd: opts.cwd,
                     sources:
                         typeof target.src === "string"
-                            ? [
-                                  target.src,
-                              ]
+                            ? [target.src]
                             : target.src,
                 });
 
@@ -90,6 +89,8 @@ const copy = (options?: Options): Plugin => {
             });
 
             copied = true;
+
+            return void 0;
         },
     };
 };

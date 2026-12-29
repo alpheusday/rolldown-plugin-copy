@@ -14,9 +14,7 @@ const runRollupBuild = async (project: TestProject): Promise<void> => {
 
     const bundle: RollupBuild = await rollup({
         input: project.input,
-        plugins: [
-            plugin,
-        ],
+        plugins: [plugin],
     });
 
     try {

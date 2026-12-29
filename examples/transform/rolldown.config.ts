@@ -14,7 +14,7 @@ export default defineConfig({
                     dest: "./dist/public",
                     transform: ({ content }): string => {
                         return content
-                            .toString("utf8")
+                            .toString("utf-8")
                             .replaceAll("file", "not a file");
                     },
                 },

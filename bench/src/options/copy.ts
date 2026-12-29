@@ -15,7 +15,7 @@ const createRolldownCopyOptions = (
             dest: Path.join(benchProject.rolldownOutDir, "public"),
             rename: "index.copied.html",
             transform: ({ content }) =>
-                content.toString("utf8").replace("__SCRIPT__", "main.js"),
+                content.toString("utf-8").replace("__SCRIPT__", "main.js"),
         },
         {
             src: "assets/static/**/*.txt",
@@ -37,7 +37,7 @@ const createRollupCopyOptions = (
             dest: Path.join(benchProject.rollupOutDir, "public"),
             rename: "index.copied.html",
             transform: (contents: Buffer): string =>
-                contents.toString("utf8").replace("__SCRIPT__", "main.js"),
+                contents.toString("utf-8").replace("__SCRIPT__", "main.js"),
         },
         {
             // Absolute sources keep the benchmark compatible with that behavior.

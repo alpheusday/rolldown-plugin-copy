@@ -64,7 +64,7 @@ just test
 
 ### Checking
 
-This command will do linting, formatting and building.
+This command formats, builds, lints, and tests the code.
 
 ```sh
 just check

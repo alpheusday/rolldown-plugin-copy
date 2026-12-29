@@ -16,9 +16,7 @@ const runViteBuild = async (project: TestProject): Promise<void> => {
         root: project.root,
         configFile: false,
         logLevel: "silent",
-        plugins: [
-            plugin,
-        ],
+        plugins: [plugin],
         build: {
             outDir: project.outDir,
             emptyOutDir: true,

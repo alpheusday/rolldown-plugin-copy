@@ -36,9 +36,7 @@ const resolveExplicitSourcePath = async (
     try {
         await Fsp.stat(path);
 
-        return [
-            path,
-        ];
+        return [path];
     } catch {
         return [];
     }

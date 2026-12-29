@@ -16,17 +16,11 @@ const createCopyOptions = (project: TestProject, hook?: CopyHook): Options => ({
             dest: project.assetsDir,
             rename: "index.copied.html",
             transform: ({ content }) =>
-                content.toString("utf8").replace("__SCRIPT__", "main.js"),
+                content.toString("utf-8").replace("__SCRIPT__", "main.js"),
         },
         {
-            src: [
-                "assets/static/logo.svg",
-                "assets/static/nested/readme.txt",
-            ],
-            dest: [
-                project.assetsDir,
-                project.mirrorDir,
-            ],
+            src: ["assets/static/logo.svg", "assets/static/nested/readme.txt"],
+            dest: [project.assetsDir, project.mirrorDir],
         },
     ],
 });

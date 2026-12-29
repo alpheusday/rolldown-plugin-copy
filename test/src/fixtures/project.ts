@@ -21,10 +21,7 @@ const createTestProject = async (name: string): Promise<TestProject> => {
         'void import("./lazy.js").then(({ lazy }) => console.log(lazy));',
         "",
     ].join("\n");
-    const lazySource: string = [
-        'export const lazy = "lazy";',
-        "",
-    ].join("\n");
+    const lazySource: string = ['export const lazy = "lazy";', ""].join("\n");
     const htmlSource: string = [
         "<!doctype html>",
         '<script type="module" src="__SCRIPT__"></script>',

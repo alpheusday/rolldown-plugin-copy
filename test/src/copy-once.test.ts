@@ -17,9 +17,7 @@ const runRolldownBuildWithPlugin = async (
 ): Promise<void> => {
     const bundle = await rolldown({
         input: project.input,
-        plugins: [
-            plugin,
-        ],
+        plugins: [plugin],
     });
 
     try {
@@ -55,7 +53,7 @@ describe("copyOnce option", (): void => {
         try {
             await runRolldownBuildWithPlugin(project, plugin);
 
-            await expect(Fsp.readFile(copiedLogo, "utf8")).resolves.toBe(
+            await expect(Fsp.readFile(copiedLogo, "utf-8")).resolves.toBe(
                 "<svg />\n",
             );
 
@@ -63,7 +61,7 @@ describe("copyOnce option", (): void => {
 
             await runRolldownBuildWithPlugin(project, plugin);
 
-            await expect(Fsp.access(copiedLogo)).rejects.toThrow();
+            await expect(Fsp.access(copiedLogo)).rejects.toThrow(Error);
         } finally {
             await removeTestProject(project);
         }
@@ -89,7 +87,7 @@ describe("copyOnce option", (): void => {
         try {
             await runRolldownBuildWithPlugin(project, plugin);
 
-            await expect(Fsp.readFile(copiedLogo, "utf8")).resolves.toBe(
+            await expect(Fsp.readFile(copiedLogo, "utf-8")).resolves.toBe(
                 "<svg />\n",
             );
 
@@ -97,7 +95,7 @@ describe("copyOnce option", (): void => {
 
             await runRolldownBuildWithPlugin(project, plugin);
 
-            await expect(Fsp.readFile(copiedLogo, "utf8")).resolves.toBe(
+            await expect(Fsp.readFile(copiedLogo, "utf-8")).resolves.toBe(
                 "<svg />\n",
             );
         } finally {
