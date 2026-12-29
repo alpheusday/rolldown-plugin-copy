@@ -33,9 +33,11 @@ beforeAll(async (): Promise<void> => {
 afterAll(async (): Promise<void> => {
     const currentProject: BenchProject | undefined = project;
 
-    if (currentProject === void 0) return;
+    if (currentProject === void 0) return void 0;
 
     await removeBenchProject(currentProject);
+
+    return void 0;
 });
 
 describe("copy", (): void => {

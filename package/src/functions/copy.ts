@@ -66,12 +66,14 @@ const copyFile = async ({
 
         Fs.copyFileSync(src, dest);
 
-        return;
+        return void 0;
     }
 
     await ensureDirAsync(dest);
 
     await Fsp.copyFile(src, dest);
+
+    return void 0;
 };
 
 type CopyDirectoryOptions = {
@@ -90,12 +92,14 @@ const copyDirectory = async ({
             recursive: true,
         });
 
-        return;
+        return void 0;
     }
 
     await Fsp.cp(src, dest, {
         recursive: true,
     });
+
+    return void 0;
 };
 
 const writeTransformed = async (target: GeneratedTarget): Promise<void> => {
@@ -192,7 +196,7 @@ const tryCopyTargets = async ({
             console.log("");
         }
 
-        return;
+        return void 0;
     }
 
     const logs: string[] = [];
@@ -270,6 +274,8 @@ const tryCopyTargets = async ({
 
         console.log("");
     }
+
+    return void 0;
 };
 
 type CopyTargetsOptions = TryCopyTargetsOptions & {

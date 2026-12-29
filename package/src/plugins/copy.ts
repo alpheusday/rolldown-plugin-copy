@@ -45,7 +45,7 @@ const copy = (options?: Options): Plugin => {
         name,
         version,
         [opts.hook]: async (): Promise<void> => {
-            if (opts.copyOnce === true && copied === true) return;
+            if (opts.copyOnce === true && copied === true) return void 0;
 
             const targets: GeneratedTarget[] = [];
 
@@ -89,6 +89,8 @@ const copy = (options?: Options): Plugin => {
             });
 
             copied = true;
+
+            return void 0;
         },
     };
 };
